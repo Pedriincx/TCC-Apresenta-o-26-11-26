@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WorkPlace - Desenvolvedor Python</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        Work<span>Place</span>
+    </div>
+
+    
+
+</header>
+
+
+<section class="analysis-header">
+
+    <span>WORKPLACE AI</span>
+
+    <h1>Desenvolvedor Python</h1>
+
+    <p>
+        Analise seu perfil e descubra o quanto
+        você combina com esta oportunidade.
+    </p>
+
+</section>
+
+
+<section class="selected-job">
+
+    <p class="eyebrow">
+        VAGA SELECIONADA
+    </p>
+
+    <h2>Desenvolvedor Python</h2>
+
+    <p>CodeLab</p>
+
+    <p>
+        São Paulo - SP • PJ • Remoto
+    </p>
+
+    <p>
+        Desenvolvimento de sistemas utilizando
+        Python, SQL e Git.
+    </p>
+
+</section>
+
+
+<section class="analysis-form">
+
+    <h2>Suas informações</h2>
+
+    <p class="form-description">
+        Preencha suas informações para realizar
+        a análise de compatibilidade.
+    </p>
+
+
+    <div class="form-group">
+
+        <label for="resume">
+            Currículo
+        </label>
+
+        <textarea
+            id="resume"
+            placeholder="Cole aqui seu currículo..."
+        ></textarea>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="experiencias">
+            Experiências profissionais
+        </label>
+
+        <textarea
+            id="experiencias"
+            placeholder="Conte suas experiências profissionais..."
+        ></textarea>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="formacao">
+            Formação acadêmica
+        </label>
+
+        <textarea
+            id="formacao"
+            placeholder="Informe sua formação e cursos..."
+        ></textarea>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="habilidades">
+            Habilidades e competências
+        </label>
+
+        <textarea
+            id="habilidades"
+            placeholder="Digite suas principais habilidades..."
+        ></textarea>
+
+    </div>
+
+
+    <button
+        class="btn btn-primary analysis-button"
+        onclick="analisarPython()">
+
+        Analisar compatibilidade
+
+    </button>
+
+</section>
+
+
+<section
+    id="resultadoAnalise"
+    class="analysis-result hidden">
+
+    <span class="eyebrow">
+        RESULTADO DA ANÁLISE
+    </span>
+
+    <h2>
+        Sua compatibilidade com a vaga
+    </h2>
+
+    <div class="score-ring analysis-ring">
+
+        <span id="compatibilidade">
+            0
+        </span>
+
+        <span>%</span>
+
+    </div>
+
+    <h3 id="tituloResultado">
+        Nenhuma compatibilidade
+    </h3>
+
+    <p id="textoResultado">
+        Seu perfil ainda não foi analisado.
+    </p>
+
+    <div class="analysis-columns">
+
+        <div>
+
+            <h3>✓ Competências encontradas</h3>
+
+            <ul id="competenciasEncontradas"></ul>
+
+        </div>
+
+        <div>
+
+            <h3>! Competências que podem ser desenvolvidas</h3>
+
+            <ul id="competenciasFaltantes"></ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script src="analise.js"></script>
+
+</body>
+
+</html>

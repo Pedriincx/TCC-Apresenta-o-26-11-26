@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro | WorkPlace</title>
+
+    <link rel="stylesheet" href="./cadastro.css?v=2">
+
+    <style>
+        .mensagem {
+            display: none;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: #fff0f0;
+            color: #c62828;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="cadastro-card">
+
+            <div class="logo">
+                Work<span>Place</span>
+            </div>
+
+            <p class="subtitulo">
+                Seu próximo passo começa aqui.
+            </p>
+
+            <h1>Crie sua conta</h1>
+
+            <p class="descricao">
+                Escolha como deseja fazer seu cadastro.
+            </p>
+
+            <div id="mensagem" class="mensagem"></div>
+
+            <div class="opcoes" id="opcoes">
+
+                <button type="button" onclick="escolherTipo('candidato')">
+                    Sou uma pessoa
+                </button>
+
+                <button type="button" onclick="escolherTipo('empresa')">
+                    Sou uma empresa
+                </button>
+
+            </div>
+
+            <form action="cadastro.php" method="POST"
+                  id="formCadastro" class="hidden">
+
+                <input type="hidden" name="tipo" id="tipo">
+
+                <input
+                    type="text"
+                    name="nome"
+                    id="nome"
+                    placeholder="Seu nome"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="Seu e-mail"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="senha"
+                    placeholder="Crie uma senha"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit">Criar minha conta</button>
+
+                <button type="button" class="voltar" onclick="voltar()">
+                    Voltar
+                </button>
+
+            </form>
+
+            <div class="rodape">
+                Já possui uma conta?
+                <a href="login.html">Entrar</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        function escolherTipo(tipo) {
+
+            document.getElementById("opcoes").classList.add("hidden");
+
+            document.getElementById("formCadastro").classList.remove("hidden");
+
+            document.getElementById("tipo").value = tipo;
+
+            const campoNome = document.getElementById("nome");
+
+            if (tipo === "empresa") {
+                campoNome.placeholder = "Nome da empresa";
+            } else {
+                campoNome.placeholder = "Seu nome completo";
+            }
+
+        }
+
+        function voltar() {
+
+            document.getElementById("formCadastro").classList.add("hidden");
+
+            document.getElementById("opcoes").classList.remove("hidden");
+
+        }
+
+        // Recupera os dados enviados pelo PHP
+        const parametros = new URLSearchParams(window.location.search);
+
+        const erro = parametros.get("erro");
+        const nomeAnterior = parametros.get("nome");
+        const emailAnterior = parametros.get("email");
+        const tipoAnterior = parametros.get("tipo");
+
+        const mensagem = document.getElementById("mensagem");
+
+        const mensagens = {
+            campos_vazios: "Preencha todos os campos.",
+            tipo_invalido: "Selecione um tipo de conta válido.",
+            email_invalido: "Digite um endereço de e-mail válido.",
+            senha_curta: "A senha precisa ter pelo menos 6 caracteres.",
+            email_existente: "Este e-mail já está cadastrado. Tente entrar na sua conta.",
+            falha: "Não foi possível realizar o cadastro. Tente novamente."
+        };
+
+        if (mensagens[erro]) {
+
+            mensagem.textContent = mensagens[erro];
+            mensagem.style.display = "block";
+
+            if (tipoAnterior === "candidato" || tipoAnterior === "empresa") {
+
+                escolherTipo(tipoAnterior);
+
+                document.getElementById("nome").value = nomeAnterior || "";
+                document.getElementById("email").value = emailAnterior || "";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar | WorkPlace</title>
+
+    <link rel="stylesheet" href="./login.css?v=3">
+
+    <style>
+        .mensagem {
+            display: none;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: #fff0f0;
+            color: #c62828;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="login-card">
+
+            <div class="logo">
+                Work<span>Place</span>
+            </div>
+
+            <p class="subtitulo">
+                Encontre oportunidades. Mostre seu potencial.
+            </p>
+
+            <h1>Bem-vindo!</h1>
+
+            <p class="descricao">
+                Escolha como deseja acessar sua conta.
+            </p>
+
+            <div id="mensagem" class="mensagem"></div>
+
+            <div class="opcoes">
+
+                <button type="button" onclick="escolherTipo('candidato')">
+                    Sou uma pessoa
+                </button>
+
+                <button type="button" onclick="escolherTipo('empresa')">
+                    Sou uma empresa
+                </button>
+
+            </div>
+
+            <form action="login.php" method="POST" id="formLogin" class="hidden">
+
+                <input type="hidden" name="tipo" id="tipo">
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Seu e-mail"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="senha"
+                    placeholder="Sua senha"
+                    required
+                >
+
+                <button type="submit">
+                    Entrar
+                </button>
+
+                <button type="button" class="voltar" onclick="voltar()">
+                    Voltar
+                </button>
+
+            </form>
+
+            <div class="rodape">
+                Ainda não possui uma conta?
+                <a href="cadastro.html">Cadastre-se</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        function escolherTipo(tipo) {
+
+            document.querySelector(".opcoes").classList.add("hidden");
+
+            document.getElementById("formLogin").classList.remove("hidden");
+
+            document.getElementById("tipo").value = tipo;
+
+        }
+
+        function voltar() {
+
+            document.getElementById("formLogin").classList.add("hidden");
+
+            document.querySelector(".opcoes").classList.remove("hidden");
+
+        }
+
+        // Exibe mensagens de erro
+        const parametros = new URLSearchParams(window.location.search);
+
+        const erro = parametros.get("erro");
+        const tipoReal = parametros.get("tipoReal");
+        const tipoAnterior = parametros.get("tipo");
+
+        const mensagem = document.getElementById("mensagem");
+
+        const mensagens = {
+            campos_vazios: "Preencha todos os campos.",
+            tipo_invalido: "Selecione um tipo de conta válido.",
+            email_nao_encontrado: "E-mail não cadastrado. Verifique ou crie sua conta.",
+            senha_incorreta: "Senha incorreta. Tente novamente."
+        };
+
+        if (erro === "tipo_incorreto") {
+
+            const nomeTipo = tipoReal === "empresa" ? "empresa" : "candidato";
+
+            mensagem.textContent =
+                "Este e-mail pertence a uma conta de " + nomeTipo +
+                ". Selecione a opção correta para entrar.";
+
+            document.querySelector(".opcoes").classList.remove("hidden");
+
+            document.getElementById("formLogin").classList.add("hidden");
+
+        } else if (mensagens[erro]) {
+
+            mensagem.textContent = mensagens[erro];
+
+            if (tipoAnterior === "candidato" || tipoAnterior === "empresa") {
+                escolherTipo(tipoAnterior);
+            }
+
+        }
+
+        if (erro) {
+            mensagem.style.display = "block";
+        }
+
+    </script>
+
+</body>
+</html>
